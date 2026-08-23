@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Image as ImageIcon } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
@@ -17,7 +17,7 @@ export default function Projects() {
       : projects.filter((p) => p.tech.includes(activeFilter))
 
   return (
-    <section id="projects" className="py-24 sm:py-28">
+    <section id="projects" className="py-24 sm:py-32 bg-surface2/20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeading
           eyebrow="04 — projects"
@@ -26,16 +26,16 @@ export default function Projects() {
         />
 
         {/* Filter tabs */}
-        <Reveal className="mt-8">
-          <div className="flex flex-wrap gap-2 mb-10">
+        <Reveal className="mt-12">
+          <div className="flex flex-wrap justify-center gap-3 mb-16">
             {['All', ...ALL_TECHS.slice(0, 8)].map((tech) => (
               <button
                 key={tech}
                 onClick={() => setActiveFilter(tech)}
-                className={`filter-tab font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 ${
+                className={`filter-tab font-mono text-sm px-5 py-2.5 rounded-full border transition-all duration-300 ${
                   activeFilter === tech
-                    ? 'active border-accent/40 bg-accent/10 text-accent'
-                    : 'border-border bg-surface text-muted hover:text-ink hover:border-accent/30'
+                    ? 'active border-accent/40 bg-accent/10 text-accent shadow-glow'
+                    : 'border-border bg-surface text-muted hover:text-ink hover:border-accent/40'
                 }`}
               >
                 {tech}
@@ -44,60 +44,76 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-2 gap-10">
           {filteredProjects.map((project, i) => (
             <Reveal key={project.name} delay={i * 80} className="h-full">
-              <article className="project-card group h-full flex flex-col rounded-xl border border-border bg-surface p-6 shadow-card hover:border-accent/50 hover:-translate-y-1.5 transition-all duration-300">
-                {/* Project number & name */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-3 group-hover:bg-accent/20 transition-colors">
-                      <span className="font-mono text-sm font-bold text-accent">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+              <article className="project-card group h-full flex flex-col rounded-2xl border border-border bg-surface overflow-hidden shadow-card hover:border-accent/50 hover:-translate-y-2 transition-all duration-500">
+                {/* Image Placeholder Area */}
+                <div className="relative w-full h-56 sm:h-64 bg-surface2 border-b border-border flex items-center justify-center overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 to-accent2/5 group-hover:from-accent/10 group-hover:to-accent2/10 transition-colors duration-500" />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center gap-3 text-muted/50 group-hover:text-accent/50 transition-colors duration-500">
+                      <ImageIcon size={48} strokeWidth={1.5} />
+                      <span className="font-mono text-xs uppercase tracking-widest">Project Screenshot</span>
                     </div>
-                    <h3 className="font-display font-semibold text-lg text-ink group-hover:text-gradient transition-colors">
+                  )}
+                </div>
+
+                <div className="p-6 sm:p-8 flex flex-col flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display font-bold text-2xl text-ink group-hover:text-gradient transition-colors">
                       {project.name}
                     </h3>
                   </div>
-                </div>
 
-                <p className="mt-3 text-sm text-muted leading-relaxed flex-1">
-                  {project.description}
-                </p>
+                  <p className="mt-4 text-base text-muted leading-relaxed flex-1">
+                    {project.description}
+                  </p>
 
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono text-[11px] px-2 py-1 rounded-md bg-surface2 border border-border text-accent2 group-hover:border-accent/20 transition-colors"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="font-mono text-xs px-3 py-1.5 rounded-full bg-surface2 border border-border text-accent2 group-hover:border-accent/30 transition-colors"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
 
-                <div className="mt-6 pt-4 border-t border-border/50 flex items-center gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-all duration-200 hover:translate-x-0.5"
-                  >
-                    <SiGithub size={15} />
-                    Code
-                  </a>
-                  {project.live && (
+                  <div className="mt-8 pt-5 border-t border-border/50 flex flex-wrap items-center gap-4">
                     <a
-                      href={project.live}
+                      href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:brightness-110 transition-all duration-200 hover:translate-x-0.5"
+                      className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg bg-surface2 border border-border text-ink hover:text-accent hover:border-accent/40 transition-all duration-300 hover:-translate-y-0.5"
                     >
-                      <ExternalLink size={15} />
-                      Live Demo
+                      <SiGithub size={16} />
+                      Source Code
                     </a>
-                  )}
+                    {project.live ? (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg bg-accent text-bg hover:brightness-110 transition-all duration-300 hover:-translate-y-0.5 shadow-glow"
+                      >
+                        <ExternalLink size={16} />
+                        Live Demo
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 text-muted/50 cursor-not-allowed" title="Demo currently unavailable">
+                        <ExternalLink size={16} />
+                        Live Demo
+                      </span>
+                    )}
+                  </div>
                 </div>
               </article>
             </Reveal>

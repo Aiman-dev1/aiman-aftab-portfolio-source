@@ -4,8 +4,9 @@ import { Menu, X, Sun, Moon, Terminal } from 'lucide-react'
 const LINKS = [
   { label: 'about', href: '#about' },
   { label: 'skills', href: '#skills' },
-  { label: 'journey', href: '#experience' },
+  { label: 'experience', href: '#experience' },
   { label: 'projects', href: '#projects' },
+  { label: 'resume', href: '#resume' },
   { label: 'contact', href: '#contact' },
 ]
 

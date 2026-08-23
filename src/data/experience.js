@@ -1,17 +1,17 @@
 export const experience = [
   {
     year: '2024 — Present',
-    title: 'MERN Stack Development',
+    title: 'MERN Stack Development Training',
     description:
-      'Building full-stack web applications with React, Node.js, Express, and MongoDB. Focused on creating scalable, responsive, and production-ready projects.',
+      'Rigorous training and hands-on experience building full-stack web applications with React, Node.js, Express, and MongoDB. Focused on creating scalable, responsive, and production-ready projects.',
     tags: ['React', 'Node.js', 'MongoDB', 'Express'],
   },
   {
-    year: '2023 — 2024',
-    title: 'Frontend Development & React',
+    year: '2022 — 2024',
+    title: 'Master\'s in Computer Science',
     description:
-      'Deep dive into React.js, component-based architecture, state management, and modern CSS frameworks like Tailwind CSS. Built multiple frontend projects.',
-    tags: ['React.js', 'Tailwind CSS', 'JavaScript ES6+'],
+      'Advanced study of software engineering principles, algorithms, data structures, and computer architecture. Built a strong theoretical foundation for complex problem-solving in software development.',
+    tags: ['Computer Science', 'Algorithms', 'Software Engineering'],
   },
   {
     year: '2023',
